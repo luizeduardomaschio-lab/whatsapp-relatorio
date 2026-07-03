@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Users as UsersIcon, MessageSquare, Loader2 } from 'lucide-react';
 import { api, formatarData, formatarDataHora } from '../utils/api';
 import Layout from '../components/Layout';
+import Markdown from '../components/Markdown';
 
 export default function ReportDetail() {
   const { date } = useParams();
@@ -55,9 +56,7 @@ export default function ReportDetail() {
           </div>
 
           <div className="rounded-xl bg-wa-card border border-wa-border p-6">
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-wa-text">
-              {relatorio.reportText}
-            </pre>
+            <Markdown>{relatorio.reportText}</Markdown>
           </div>
         </div>
       )}
